@@ -1,0 +1,474 @@
+{
+  "dataset_stats": {
+    "dataset_name": "LibriTTS dev-clean",
+    "num_utterances": 5716,
+    "num_speakers": 39,
+    "sample_rate_hz": 16000,
+    "total_duration_hours": 8.955,
+    "duration_sec_mean": 5.64,
+    "duration_sec_std": 4.305,
+    "duration_sec_min": 0.31,
+    "duration_sec_max": 30.08,
+    "word_count_mean": 16.991,
+    "word_count_std": 12.789,
+    "word_count_median": 14.0,
+    "word_count_min": 1,
+    "word_count_max": 71,
+    "pct_truncated_at_120_frames": 56.35,
+    "pct_truncated_at_200_frames": 34.1
+  },
+  "split_info": {
+    "random_split": {
+      "train_samples": 4572,
+      "test_samples": 1144,
+      "train_speakers": 39,
+      "test_speakers": 38
+    },
+    "speaker_disjoint_split": {
+      "train_samples": 4205,
+      "test_samples": 1511,
+      "train_speakers": 31,
+      "test_speakers": 8,
+      "speaker_overlap": 0
+    }
+  },
+  "models": {
+    "Mean_Baseline_RandomSplit": {
+      "params": 0,
+      "keras_metrics": {
+        "mae": 9.9915,
+        "rmse": 12.8255,
+        "r2": -0.0019,
+        "pearson_r": 0.0
+      },
+      "y_mean": 16.8795,
+      "y_std": 12.7807
+    },
+    "Baseline_UniGRU64_13MFCC_RandomSplit": {
+      "params": 17089,
+      "train_time_sec": 176.55,
+      "epochs_run": 10,
+      "keras_metrics": {
+        "mae": 6.9996,
+        "rmse": 10.1208,
+        "r2": 0.3761,
+        "pearson_r": 0.6151
+      },
+      "length_bins": {
+        "short_1_to_10": {
+          "count": 414,
+          "mae": 4.9299,
+          "rmse": 6.5883
+        },
+        "medium_11_to_20": {
+          "count": 345,
+          "mae": 5.611,
+          "rmse": 6.8664
+        },
+        "long_over_20": {
+          "count": 385,
+          "mae": 10.4693,
+          "rmse": 14.6778
+        }
+      },
+      "tflite_status": "pure_tflite_builtins_ok",
+      "tflite_file": "baseline_unigru64_pure.tflite",
+      "tflite_size_bytes": 536140,
+      "tflite_size_kb": 523.57,
+      "input_shape": [
+        1,
+        120,
+        13
+      ],
+      "output_shape": [
+        1,
+        1
+      ],
+      "tflite_metrics": {
+        "mae": 6.9996,
+        "rmse": 10.1208,
+        "r2": 0.3761,
+        "pearson_r": 0.6151
+      },
+      "latency_ms_mean": 1.047,
+      "latency_ms_std": 0.177,
+      "latency_ms_median": 1.006,
+      "latency_ms_p95": 1.411
+    },
+    "Competing_BiLSTM128_39Feat_RandomSplit": {
+      "params": 188545,
+      "train_time_sec": 963.05,
+      "epochs_run": 8,
+      "best_epoch": 3,
+      "keras_metrics": {
+        "mae": 5.9877,
+        "rmse": 8.5811,
+        "r2": 0.5515,
+        "pearson_r": 0.7459
+      },
+      "length_bins": {
+        "short_1_to_10": {
+          "count": 414,
+          "mae": 4.4875,
+          "rmse": 6.3605
+        },
+        "medium_11_to_20": {
+          "count": 345,
+          "mae": 4.3993,
+          "rmse": 5.7501
+        },
+        "long_over_20": {
+          "count": 385,
+          "mae": 9.0243,
+          "rmse": 12.0693
+        }
+      },
+      "tflite_status": "pure_tflite_builtins_ok",
+      "tflite_file": "competing_bilstm128_pure.tflite",
+      "tflite_size_bytes": 2333212,
+      "tflite_size_kb": 2278.53,
+      "input_shape": [
+        1,
+        200,
+        39
+      ],
+      "output_shape": [
+        1,
+        1
+      ],
+      "tflite_metrics": {
+        "mae": 5.9877,
+        "rmse": 8.5811,
+        "r2": 0.5515,
+        "pearson_r": 0.7459
+      },
+      "latency_ms_mean": 20.241,
+      "latency_ms_std": 1.737,
+      "latency_ms_median": 19.402,
+      "latency_ms_p95": 23.777
+    },
+    "Proposed_BiGRU128_39Feat_RandomSplit": {
+      "params": 145537,
+      "train_time_sec": 1218.54,
+      "epochs_run": 10,
+      "best_epoch": 5,
+      "y_mean": 16.8795,
+      "y_std": 12.7807,
+      "keras_metrics": {
+        "mae": 5.7662,
+        "rmse": 8.1743,
+        "r2": 0.593,
+        "pearson_r": 0.7794
+      },
+      "keras_tflite_max_abs_diff": 1.34e-05,
+      "length_bins": {
+        "short_1_to_10": {
+          "count": 414,
+          "mae": 3.9704,
+          "rmse": 5.8092
+        },
+        "medium_11_to_20": {
+          "count": 345,
+          "mae": 4.6069,
+          "rmse": 5.7563
+        },
+        "long_over_20": {
+          "count": 385,
+          "mae": 8.7361,
+          "rmse": 11.5138
+        }
+      },
+      "ablation_13mfcc_zeropadded_metrics": {
+        "mae": 7.0641,
+        "rmse": 9.3235,
+        "r2": 0.4706,
+        "pearson_r": 0.7019
+      },
+      "tflite_status": "pure_tflite_builtins_ok",
+      "tflite_file": "proposed_bigru128_random_pure.tflite",
+      "tflite_size_bytes": 2306348,
+      "tflite_size_kb": 2252.29,
+      "input_shape": [
+        1,
+        200,
+        39
+      ],
+      "output_shape": [
+        1,
+        1
+      ],
+      "tflite_metrics": {
+        "mae": 5.7662,
+        "rmse": 8.1743,
+        "r2": 0.593,
+        "pearson_r": 0.7794
+      },
+      "latency_ms_mean": 16.079,
+      "latency_ms_std": 1.329,
+      "latency_ms_median": 15.542,
+      "latency_ms_p95": 18.619
+    },
+    "Mean_Baseline_SpeakerDisjoint": {
+      "params": 0,
+      "keras_metrics": {
+        "mae": 9.5498,
+        "rmse": 11.5748,
+        "r2": -0.0729,
+        "pearson_r": 0.0
+      }
+    },
+    "Proposed_BiGRU128_39Feat_SpeakerDisjoint": {
+      "params": 145537,
+      "train_time_sec": 2081.66,
+      "epochs_run": 17,
+      "best_epoch": 12,
+      "y_mean": 17.7883,
+      "y_std": 13.231,
+      "keras_metrics": {
+        "mae": 6.2081,
+        "rmse": 8.5963,
+        "r2": 0.4082,
+        "pearson_r": 0.676
+      },
+      "length_bins": {
+        "short_1_to_10": {
+          "count": 656,
+          "mae": 4.8472,
+          "rmse": 6.4347
+        },
+        "medium_11_to_20": {
+          "count": 486,
+          "mae": 5.5202,
+          "rmse": 7.3707
+        },
+        "long_over_20": {
+          "count": 369,
+          "mae": 9.5333,
+          "rmse": 12.5472
+        }
+      }
+    }
+  },
+  "history": {
+    "Baseline_UniGRU64": {
+      "loss": [
+        210.88051,
+        128.18285,
+        110.60816,
+        105.72598,
+        102.60608,
+        99.57664,
+        98.15366,
+        96.09889,
+        94.59524,
+        93.54704
+      ],
+      "mae": [
+        10.75355,
+        8.47989,
+        7.61855,
+        7.36648,
+        7.20123,
+        7.08847,
+        7.02805,
+        6.91193,
+        6.89427,
+        6.86062
+      ],
+      "val_loss": [
+        143.74611,
+        115.26673,
+        108.80084,
+        106.86642,
+        105.17464,
+        104.50754,
+        103.24718,
+        103.93349,
+        103.91521,
+        102.43008
+      ],
+      "val_mae": [
+        9.19982,
+        7.77437,
+        7.39706,
+        7.28825,
+        7.12193,
+        7.11662,
+        7.07205,
+        7.17206,
+        7.1212,
+        6.99955
+      ]
+    },
+    "Competing_BiLSTM128": {
+      "loss": [
+        0.2382,
+        0.18877,
+        0.17055,
+        0.15888,
+        0.15024,
+        0.13882,
+        0.12956,
+        0.12726
+      ],
+      "mae": [
+        0.54427,
+        0.4684,
+        0.44009,
+        0.42091,
+        0.40912,
+        0.3896,
+        0.37663,
+        0.37535
+      ],
+      "val_loss": [
+        0.20099,
+        0.19563,
+        0.19041,
+        0.19675,
+        0.192,
+        0.1948,
+        0.19256,
+        0.20042
+      ],
+      "val_mae": [
+        0.49378,
+        0.48237,
+        0.4685,
+        0.47212,
+        0.46722,
+        0.46962,
+        0.47107,
+        0.47801
+      ]
+    },
+    "Proposed_BiGRU128_RandomSplit": {
+      "loss": [
+        0.23429,
+        0.18334,
+        0.1654,
+        0.14798,
+        0.13443,
+        0.12585,
+        0.11454,
+        0.1126,
+        0.11022,
+        0.09936
+      ],
+      "mae": [
+        0.53315,
+        0.45765,
+        0.4318,
+        0.40733,
+        0.38529,
+        0.36979,
+        0.35109,
+        0.35254,
+        0.34917,
+        0.32932
+      ],
+      "val_loss": [
+        0.20559,
+        0.19106,
+        0.19171,
+        0.18221,
+        0.17725,
+        0.18259,
+        0.18289,
+        0.1776,
+        0.19735,
+        0.19235
+      ],
+      "val_mae": [
+        0.49859,
+        0.46464,
+        0.46863,
+        0.45529,
+        0.45116,
+        0.45121,
+        0.44869,
+        0.44175,
+        0.46927,
+        0.45832
+      ]
+    },
+    "Proposed_BiGRU128_SpeakerDisjoint": {
+      "loss": [
+        0.2473,
+        0.18265,
+        0.16614,
+        0.15517,
+        0.14139,
+        0.13076,
+        0.12303,
+        0.11514,
+        0.10717,
+        0.0999,
+        0.09293,
+        0.09946,
+        0.11696,
+        0.09957,
+        0.0768,
+        0.072,
+        0.06803
+      ],
+      "mae": [
+        0.54803,
+        0.45497,
+        0.4282,
+        0.41244,
+        0.39082,
+        0.37305,
+        0.36008,
+        0.35151,
+        0.33758,
+        0.32694,
+        0.31377,
+        0.33008,
+        0.36411,
+        0.32826,
+        0.2838,
+        0.27747,
+        0.27046
+      ],
+      "val_loss": [
+        0.22545,
+        0.25542,
+        0.23834,
+        0.22868,
+        0.20376,
+        0.2021,
+        0.20619,
+        0.2156,
+        0.20895,
+        0.20442,
+        0.19855,
+        0.18666,
+        0.29759,
+        0.29981,
+        0.22969,
+        0.32371,
+        0.33137
+      ],
+      "val_mae": [
+        0.55816,
+        0.60487,
+        0.57306,
+        0.54988,
+        0.50526,
+        0.50533,
+        0.51198,
+        0.52064,
+        0.51084,
+        0.50219,
+        0.48502,
+        0.4692,
+        0.64088,
+        0.64232,
+        0.5321,
+        0.67773,
+        0.69005
+      ]
+    }
+  }
+}
